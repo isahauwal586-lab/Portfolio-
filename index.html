@@ -1,0 +1,535 @@
+<!-- @format -->
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Auwal Isah — Student</title>
+		<meta
+			name="description"
+			content="Personal portfolio of Alex Carter, a student developer passionate about programming and AI." />
+		<style>
+			:root {
+				--bg: #0f1115;
+				--surface: #161a22;
+				--surface-2: #1d2230;
+				--text: #e7ecf3;
+				--muted: #98a2b3;
+				--heading: #ffffff;
+				--accent: #7c5cff;
+				--accent-2: #00d4ff;
+				--border: rgba(255, 255, 255, 0.08);
+				--shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+				--radius: 16px;
+			}
+
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+			html {
+				scroll-behavior: smooth;
+			}
+			body {
+				font-family:
+					"Inter",
+					-apple-system,
+					BlinkMacSystemFont,
+					"Segoe UI",
+					Roboto,
+					sans-serif;
+				background:
+					radial-gradient(
+						1000px 600px at 80% -10%,
+						rgba(124, 92, 255, 0.18),
+						transparent 60%
+					),
+					radial-gradient(
+						800px 500px at -10% 20%,
+						rgba(0, 212, 255, 0.12),
+						transparent 60%
+					),
+					var(--bg);
+				color: var(--text);
+				line-height: 1.65;
+				-webkit-font-smoothing: antialiased;
+			}
+
+			h1,
+			h2,
+			h3 {
+				color: var(--heading);
+				font-weight: 700;
+				letter-spacing: -0.02em;
+				line-height: 1.2;
+			}
+			a {
+				color: var(--accent-2);
+				text-decoration: none;
+				transition: color 0.2s ease;
+			}
+			a:hover {
+				color: var(--accent);
+			}
+
+			.container {
+				max-width: 960px;
+				margin: 0 auto;
+				padding: 0 1.5rem;
+			}
+
+			/* HEADER NAV */
+			header.site-header {
+				position: sticky;
+				top: 0;
+				z-index: 10;
+				backdrop-filter: blur(12px);
+				background: rgba(15, 17, 21, 0.7);
+				border-bottom: 1px solid var(--border);
+			}
+			.nav {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 1rem 0;
+			}
+			.brand {
+				font-weight: 700;
+				color: var(--heading);
+				letter-spacing: -0.01em;
+			}
+			.brand span {
+				background: linear-gradient(90deg, var(--accent), var(--accent-2));
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+			.nav ul {
+				list-style: none;
+				display: flex;
+				gap: 1.5rem;
+			}
+			.nav ul a {
+				color: var(--muted);
+				font-size: 0.95rem;
+			}
+			.nav ul a:hover {
+				color: var(--heading);
+			}
+
+			/* HERO */
+			.hero {
+				text-align: center;
+				padding: 5rem 0 4rem;
+			}
+			.avatar {
+				width: 450px;
+				height: 450px;
+				border-radius: 50%;
+				object-fit: cover;
+				margin: 0 auto 1.75rem;
+				border: 3px solid transparent;
+				background:
+					linear-gradient(var(--surface), var(--surface)) padding-box,
+					linear-gradient(135deg, var(--accent), var(--accent-2)) border-box;
+				box-shadow: var(--shadow);
+				transition: transform 0.35s ease;
+			}
+			.avatar:hover {
+				transform: scale(1.04) rotate(-1deg);
+			}
+			.hero h1 {
+				font-size: clamp(2.2rem, 5vw, 3.5rem);
+				margin-bottom: 0.75rem;
+			}
+			.hero h1 .accent {
+				background: linear-gradient(90deg, var(--accent), var(--accent-2));
+				-webkit-background-clip: text;
+				background-clip: text;
+				color: transparent;
+			}
+
+			#size {
+				font-size: 2rem;
+			}
+			.tagline {
+				color: var(--muted);
+				font-size: 1.15rem;
+				margin-bottom: 1.75rem;
+			}
+			.cta {
+				display: inline-block;
+				padding: 0.85rem 1.6rem;
+				border-radius: 999px;
+				background: linear-gradient(135deg, var(--accent), var(--accent-2));
+				color: #0b0d12;
+				font-weight: 600;
+				box-shadow: 0 8px 24px rgba(124, 92, 255, 0.35);
+				transition:
+					transform 0.2s ease,
+					box-shadow 0.2s ease;
+			}
+			.cta:hover {
+				transform: translateY(-2px);
+				color: #0b0d12;
+				box-shadow: 0 12px 28px rgba(124, 92, 255, 0.5);
+			}
+
+			/* SECTIONS */
+			section {
+				padding: 4rem 0;
+				border-top: 1px solid var(--border);
+			}
+			.section-title {
+				font-size: 1.75rem;
+				margin-bottom: 0.5rem;
+			}
+			.section-sub {
+				color: var(--muted);
+				margin-bottom: 2rem;
+			}
+
+			/* ABOUT */
+			.about p {
+				color: var(--text);
+				max-width: 720px;
+			}
+			.about p + p {
+				margin-top: 1rem;
+			}
+
+			/* HOBBIES */
+			.hobbies-grid {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 1rem;
+			}
+			.hobby-card {
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: var(--radius);
+				padding: 1.5rem;
+				transition:
+					transform 0.25s ease,
+					border-color 0.25s ease,
+					box-shadow 0.25s ease;
+			}
+			.hobby-card:hover {
+				transform: translateY(-4px);
+				border-color: rgba(124, 92, 255, 0.4);
+				box-shadow: var(--shadow);
+			}
+			.hobby-icon {
+				width: 44px;
+				height: 44px;
+				border-radius: 12px;
+				display: grid;
+				place-items: center;
+				font-size: 1.25rem;
+				background: linear-gradient(
+					135deg,
+					rgba(124, 92, 255, 0.2),
+					rgba(0, 212, 255, 0.15)
+				);
+				border: 1px solid var(--border);
+				margin-bottom: 0.9rem;
+			}
+			.hobby-card h3 {
+				font-size: 1.05rem;
+				margin-bottom: 0.35rem;
+			}
+			.hobby-card p {
+				color: var(--muted);
+				font-size: 0.95rem;
+			}
+
+			/* FORM */
+			.contact-form {
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: var(--radius);
+				padding: 1.75rem;
+				box-shadow: var(--shadow);
+			}
+			.form-row {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 1rem;
+				margin-bottom: 1rem;
+			}
+			.field {
+				display: flex;
+				flex-direction: column;
+				gap: 0.4rem;
+			}
+			.field label {
+				font-size: 0.85rem;
+				color: var(--muted);
+				font-weight: 500;
+			}
+			.field input,
+			.field textarea {
+				background: var(--surface-2);
+				border: 1px solid var(--border);
+				color: var(--text);
+				padding: 0.75rem 0.9rem;
+				border-radius: 10px;
+				font-family: inherit;
+				font-size: 0.95rem;
+				transition:
+					border-color 0.2s ease,
+					box-shadow 0.2s ease;
+			}
+			.field textarea {
+				resize: vertical;
+				min-height: 130px;
+			}
+			.field input:focus,
+			.field textarea:focus {
+				outline: none;
+				border-color: var(--accent);
+				box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.18);
+			}
+			.submit-btn {
+				width: 100%;
+				padding: 0.9rem 1.4rem;
+				border: none;
+				border-radius: 10px;
+				background: linear-gradient(135deg, var(--accent), var(--accent-2));
+				color: #0b0d12;
+				font-weight: 600;
+				font-size: 1rem;
+				cursor: pointer;
+				transition:
+					transform 0.2s ease,
+					box-shadow 0.2s ease;
+			}
+			.submit-btn:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 10px 24px rgba(124, 92, 255, 0.4);
+			}
+
+			/* CONTACT INFO */
+			address {
+				font-style: normal;
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: var(--radius);
+				padding: 1.5rem;
+				margin-top: 1.5rem;
+			}
+			address p {
+				margin: 0.35rem 0;
+				color: var(--text);
+			}
+			address strong {
+				color: var(--muted);
+				font-weight: 500;
+				min-width: 110px;
+				display: inline-block;
+			}
+
+			/* FOOTER */
+			footer {
+				text-align: center;
+				padding: 2rem 0 3rem;
+				color: var(--muted);
+				font-size: 0.9rem;
+			}
+
+			/* RESPONSIVE */
+			@media (min-width: 640px) {
+				.hobbies-grid {
+					grid-template-columns: repeat(2, 1fr);
+				}
+				.form-row.two {
+					grid-template-columns: 1fr 1fr;
+				}
+				.avatar {
+					width: 350px;
+					height: 350px;
+					border: 2px solid transparent;
+				}
+			}
+			@media (min-width: 900px) {
+				.hobbies-grid {
+					grid-template-columns: repeat(3, 1fr);
+				}
+			}
+			@media (max-width: 760px) {
+				.avatar {
+					width: 300px;
+					height: 300px;
+					border: 1px solid transparent;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="container nav">
+				<div class="brand">auwal<span>.dev</span></div>
+				<nav>
+					<ul>
+						<li><a href="#about">About</a></li>
+						<li><a href="#hobbies">Hobbies</a></li>
+						<li><a href="#contact">Contact</a></li>
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<main class="container">
+			<section class="hero" id="top">
+				<img
+					class="avatar"
+					src="auwal.jpg"
+					alt="Portrait of Auwal, smiling student developer" />
+				<h1>Hi, I'm <span class="accent">Auwal Isah</span></h1>
+
+				<p class="tagline">Student &middot; Developer &middot; AI Enthusiast</p>
+				<h1><span id="size" class="accent">FCP/CIT/24/1034</span></h1>
+				<a class="cta" href="#contact">Get in touch</a>
+			</section>
+
+			<section id="about" class="about">
+				<h2 class="section-title">About Me</h2>
+				<p class="section-sub">A bit about who I am and what I build.</p>
+				<p>
+					I'm a computer science student passionate about building thoughtful
+					software at the intersection of <strong>programming</strong> and
+					<strong>artificial intelligence</strong>. I enjoy exploring how
+					machine learning models can be turned into useful, human-centered
+					products.
+				</p>
+				<p>
+					My current focus is full-stack web development, applied deep learning,
+					and clean, accessible UI design. I love shipping side projects,
+					contributing to open source, and learning from the developer
+					community.
+				</p>
+			</section>
+
+			<section id="hobbies">
+				<h2 class="section-title">Hobbies</h2>
+				<p class="section-sub">
+					Things I do when I'm away from the keyboard — and sometimes at it.
+				</p>
+				<div class="hobbies-grid">
+					<div class="hobby-card">
+						<div class="hobby-icon">📚</div>
+						<h3>Reading</h3>
+						<p>
+							Tech essays, sci-fi novels, and anything about how systems are
+							built.
+						</p>
+					</div>
+					<div class="hobby-card">
+						<div class="hobby-icon">🤖</div>
+						<h3>AI Tinkering</h3>
+						<p>
+							Training small models and experimenting with LLM agents on
+							weekends.
+						</p>
+					</div>
+
+					<div class="hobby-card">
+						<div class="hobby-icon">🎮</div>
+						<h3>Gaming</h3>
+						<p>Indie games and the occasional competitive shooter to unwind.</p>
+					</div>
+					<div class="hobby-card">
+						<div class="hobby-icon">📈</div>
+						<h3>FX Trading</h3>
+						<p>Learning online crypto trading and forex trading.</p>
+					</div>
+					<div class="hobby-card">
+						<div class="hobby-icon">🎨</div>
+						<h3>Design</h3>
+						<p>
+							Sketching UI ideas and exploring minimal interface aesthetics.
+						</p>
+					</div>
+					<div class="hobby-card">
+						<div class="hobby-icon">🎧</div>
+						<h3>Music</h3>
+						<p>Lo-fi, synthwave, and classical — fuel for late-night coding.</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="contact">
+				<h2 class="section-title">Get in Touch</h2>
+				<p class="section-sub">
+					Have a project in mind, or just want to say hi? Drop me a message.
+				</p>
+
+				<form class="contact-form" action="#" method="post">
+					<div class="form-row two">
+						<div class="field">
+							<label for="firstName">First Name</label>
+							<input
+								type="text"
+								id="firstName"
+								name="firstName"
+								placeholder="Jane"
+								required />
+						</div>
+						<div class="field">
+							<label for="lastName">Last Name</label>
+							<input
+								type="text"
+								id="lastName"
+								name="lastName"
+								placeholder="Doe"
+								required />
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="field">
+							<label for="email">Email</label>
+							<input
+								type="email"
+								id="email"
+								name="email"
+								placeholder="jane@example.com"
+								required />
+						</div>
+					</div>
+					<div class="form-row">
+						<div class="field">
+							<label for="message">Message</label>
+							<textarea
+								id="message"
+								name="message"
+								placeholder="Tell me a little about your project..."
+								required></textarea>
+						</div>
+					</div>
+					<button type="submit" class="submit-btn">Send Message</button>
+				</form>
+
+				<address>
+					<p><strong>Name:</strong>Auwal Isah</p>
+					<p><strong>Reg Number:</strong>FCP/CIT/24/1034</p>
+					<p>
+						<strong>Email:</strong>
+						<a href="mailto:isahauwal586@gmail.com">isahauwal586@gmail.com</a>
+					</p>
+					<p>
+						<strong>Facebook:</strong>
+						<a href="" target="_blank" rel="noopener">auwalisah</a>
+					</p>
+				</address>
+			</section>
+		</main>
+
+		<footer>
+			<div class="container">
+				© 2026 Auwal Isah — Built with HTML &amp; CSS.
+			</div>
+		</footer>
+	</body>
+</html>
